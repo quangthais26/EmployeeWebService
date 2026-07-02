@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPT Employee Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css?v=2" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="brand-box">
+                <div class="brand-logo">FPT</div>
+                <div>
+                    <h1>Employee</h1>
+                    <p>Management Console</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="active">
+                    <i class="bi bi-speedometer2"></i>
+                    Dashboard
+                </a>
+                <a href="#">
+                    <i class="bi bi-people"></i>
+                    Employees
+                </a>
+                <a href="#">
+                    <i class="bi bi-database"></i>
+                    Database
+                </a>
+                <a href="#">
+                    <i class="bi bi-gear"></i>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="page-label">FPT Employee Management</p>
+                    <h2>Admin Dashboard</h2>
+                </div>
+                <div class="admin-info">
+                    <span class="admin-dot"></span>
+                    <span>Administrator</span>
+                </div>
+            </header>
+
+            <section class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-icon orange">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div>
+                        <p>Total Employees</p>
+                        <strong id="totalEmployees">0</strong>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon navy">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div>
+                        <p>Average Salary</p>
+                        <strong id="averageSalary">0 VNĐ</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card employee-card">
+                <div class="card-header-area">
+                    <div>
+                        <p class="section-label">Employee Records</p>
+                        <h3>Danh sách nhân viên</h3>
+                    </div>
+
+                    <button class="btn btn-primary add-button" onclick="openAddModal()">
+                        <i class="bi bi-plus-lg"></i>
+                        Thêm nhân viên mới
+                    </button>
+                </div>
+
+                <div id="messageBox" class="alert d-none" role="alert"></div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle employee-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Họ và tên</th>
+                                <th>Mức lương</th>
+                                <th>Trạng thái</th>
+                                <th class="text-end">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center loading-cell">Đang tải dữ liệu...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal fade" id="employeeModal" tabindex="-1" aria-labelledby="employeeModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <p class="modal-label">Employee Form</p>
+                        <h5 class="modal-title" id="employeeModalTitle">Thêm nhân viên</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="employeeForm" novalidate>
+                    <div class="modal-body">
+                        <input type="hidden" id="employeeId">
+
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="employeeName" placeholder="Họ và tên">
+                            <label for="employeeName">Họ và tên</label>
+                            <div class="invalid-feedback">Tên nhân viên không được để trống.</div>
+                        </div>
+
+                        <div class="input-group mb-2">
+                            <span class="input-group-text">VNĐ</span>
+                            <div class="form-floating">
+                                <input type="number" class="form-control" id="employeeSalary" placeholder="Mức lương" min="1">
+                                <label for="employeeSalary">Mức lương</label>
+                            </div>
+                            <div class="invalid-feedback">Lương phải là số dương và lớn hơn 0.</div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check2-circle"></i>
+                            Lưu dữ liệu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js?v=2"></script>
+</body>
+</html>
